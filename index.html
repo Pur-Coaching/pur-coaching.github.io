@@ -66,7 +66,9 @@
         "itemOffered": { "@type": "Service", "name": "PUR ONLINE", "description": "Coaching 100 % à distance : appel vidéo de bilan, plan personnalisé ajusté toutes les 4 semaines, bilan chaque semaine, correction de la technique en vidéo et 1 visio par mois." } },
       { "@type": "Offer", "price": "109", "priceCurrency": "EUR",
         "priceSpecification": { "@type": "UnitPriceSpecification", "price": "109", "priceCurrency": "EUR", "unitCode": "MON", "unitText": "mois" },
-        "itemOffered": { "@type": "Service", "name": "PUR ONLINE+", "description": "Coaching 100 % à distance avec suivi renforcé : plan ajusté chaque semaine, réponse sous 24 h en semaine, 2 visios par mois et préparation du semi-marathon ou du marathon." } }
+        "itemOffered": { "@type": "Service", "name": "PUR ONLINE+", "description": "Coaching 100 % à distance avec suivi renforcé : plan ajusté chaque semaine, réponse sous 24 h en semaine, 2 visios par mois et préparation du semi-marathon ou du marathon." } },
+      { "@type": "Offer", "price": "19.99", "priceCurrency": "EUR", "url": "https://pur-coaching.github.io/#programme",
+        "itemOffered": { "@type": "Product", "name": "Reprendre le sport en 8 semaines", "image": "https://pur-coaching.github.io/images/programme-couverture.jpg", "description": "Programme PDF de 45 pages pour reprendre le sport à la maison : 3 séances de 30 à 40 minutes par semaine pendant 8 semaines, avec une chaise, une bouteille d'eau et un tapis. Pour les adultes de 18 à 50 ans." } }
     ]
   }
 }
@@ -123,7 +125,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1re
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:68rem;margin:0 auto;padding-inline:20px}
 section{padding-block:48px}
-section[id],#distance{scroll-margin-top:72px}
+section[id],#distance,#programme{scroll-margin-top:72px}
 h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:700}
 p{margin:0;max-width:65ch;text-wrap:pretty}
 li{text-wrap:pretty}
@@ -153,7 +155,7 @@ h2{font-size:1.5rem;line-height:1.2;letter-spacing:-.01em}
 /* En-tête collant et menu */
 header.top{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
 header.top .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.brand{display:flex;flex:none;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
 .brand img{width:40px;height:40px}
 .brand span{font-family:var(--serif);font-weight:600;font-size:1.125rem;line-height:1;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 .nav-d{display:none}
@@ -180,6 +182,7 @@ h1 .l{display:block}
 .cta{display:flex;flex-direction:column;gap:12px;margin-top:24px}
 .far{font-size:.9375rem;color:var(--ink-soft);margin-top:16px}
 .far a{font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+.far2{margin-top:6px}
 .facts{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .facts span{display:grid;grid-template-columns:112px 1fr;align-items:baseline;column-gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.875rem;line-height:1.4;color:var(--muted)}
 .facts b{font-size:1.125rem;font-weight:700;line-height:1.2;color:var(--ink)}
@@ -252,6 +255,20 @@ ul.check li::before{content:"";position:absolute;left:1px;top:.55em;width:10px;h
 .notes li{position:relative;padding-left:18px;font-size:.9375rem;line-height:1.55;color:var(--ink-soft)}
 .notes li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .notes strong{color:var(--ink)}
+
+/* Programme à télécharger */
+.prog{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.prog>img{width:100%;max-width:240px;justify-self:center;border-radius:10px;box-shadow:0 16px 32px -18px rgba(18,48,79,.55)}
+.prog-info{display:flex;flex-direction:column;min-width:0}
+.prog .feat{margin-bottom:20px}
+.buy{padding:16px;background:var(--sky);border-radius:10px}
+.buy-t{font-size:.9375rem;font-weight:700;line-height:1.3;margin-bottom:12px}
+.buy ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:b}
+.buy li{counter-increment:b;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:10px;align-items:start;font-size:.9375rem;line-height:1.45}
+.buy li::before{content:counter(b);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.8125rem;font-weight:700;line-height:1}
+.prog .cta{margin-top:20px}
+.prog .cta .btn{width:100%;margin-top:0}
+.prog-note{margin-top:16px}
 
 /* Étapes */
 ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;counter-reset:s}
@@ -334,6 +351,9 @@ footer.legal .wrap{display:flex;flex-direction:column;gap:8px}
   .extra{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
   .offer{padding:24px}
   .notes{padding:24px}
+  .prog{grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:32px;align-items:start}
+  .prog>img{max-width:none;justify-self:stretch}
+  .prog .cta .btn{width:auto}
 }
 
 /* Ordinateur */
@@ -343,11 +363,6 @@ footer.legal .wrap{display:flex;flex-direction:column;gap:8px}
   header.top .bar{min-height:72px}
   .brand img{width:44px;height:44px}
   .brand span{font-size:1.25rem}
-  .menu-m{display:none}
-  .nav-d{display:flex;align-items:center;gap:28px}
-  .nav-d a:not(.btn){color:var(--ink-soft);text-decoration:none;font-weight:600;font-size:.9375rem;padding-block:6px}
-  .nav-d a:not(.btn):hover{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-  .nav-d .btn{min-height:40px;padding:8px 18px;font-size:.9375rem}
   .hero{padding-top:64px}
   .hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:64px;row-gap:48px;align-items:center}
   .hero-text{grid-column:1;grid-row:1}
@@ -375,6 +390,11 @@ footer.legal .wrap{display:flex;flex-direction:column;gap:8px}
   .notes{padding:28px;margin-top:24px}
   .notes ul{display:block;columns:2;column-gap:40px}
   .notes li{break-inside:avoid;margin-bottom:12px;font-size:1rem}
+  .prog{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:56px}
+  .prog .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+  .buy{padding:20px}
+  .buy-t{font-size:1rem}
+  .buy li{font-size:1rem}
   ol.steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
   ol.steps li{display:flex;flex-direction:column;gap:6px}
   ol.steps li::before{margin-bottom:8px}
@@ -387,6 +407,16 @@ footer.legal .wrap{display:flex;flex-direction:column;gap:8px}
   .contacts{gap:12px}
   footer.legal .wrap{flex-direction:row;justify-content:space-between;align-items:center}
 }
+
+/* Grand écran : menu complet sur une ligne */
+@media (min-width:1100px){
+  .menu-m{display:none}
+  .nav-d{display:flex;align-items:center;gap:20px}
+  .nav-d a{white-space:nowrap}
+  .nav-d a:not(.btn){color:var(--ink-soft);text-decoration:none;font-weight:600;font-size:.875rem;padding-block:6px}
+  .nav-d a:not(.btn):hover{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+  .nav-d .btn{min-height:40px;padding:8px 18px;font-size:.9375rem}
+}
 </style>
 </head>
 <body>
@@ -397,6 +427,7 @@ footer.legal .wrap{display:flex;flex-direction:column;gap:8px}
     <nav class="nav-d" aria-label="Menu">
       <a href="#offres">Formules</a>
       <a href="#distance">À distance</a>
+      <a href="#programme">Programme</a>
       <a href="#methode">Méthode</a>
       <a href="#avis">Avis</a>
       <a href="#coach">Le coach</a>
@@ -408,6 +439,7 @@ footer.legal .wrap{display:flex;flex-direction:column;gap:8px}
       <nav class="panel" aria-label="Menu">
         <a href="#offres">Formules</a>
         <a href="#distance">À distance</a>
+        <a href="#programme">Programme</a>
         <a href="#methode">Méthode</a>
         <a href="#avis">Avis</a>
         <a href="#coach">Le coach</a>
@@ -430,6 +462,7 @@ footer.legal .wrap{display:flex;flex-direction:column;gap:8px}
         <a class="btn ghost" href="#contact">Me contacter</a>
       </div>
       <p class="far">Tu n'habites pas près de Huy&nbsp;? <a href="#distance">Découvre le coaching à&nbsp;distance</a></p>
+      <p class="far far2">Envie de reprendre seul, chez toi&nbsp;? <a href="#programme">Mon programme PDF à 19,99&nbsp;€</a></p>
     </div>
     <div class="facts">
       <span><b>Tanita</b>analyse corporelle 8&nbsp;électrodes</span>
@@ -583,6 +616,45 @@ footer.legal .wrap{display:flex;flex-direction:column;gap:8px}
         </ul>
       </div>
     </div>
+    <div class="remote" id="programme">
+      <div class="head">
+        <span class="eyebrow">Programme à télécharger</span>
+        <h2>Envie de reprendre seul, chez toi&nbsp;?</h2>
+        <p class="lead">Mon programme en PDF pour reprendre le sport en douceur, à la maison et à ton rythme, sans matériel de salle.</p>
+      </div>
+      <article class="offer prog">
+        <img src="images/programme-couverture.jpg" alt="Couverture du programme Reprendre le sport en 8 semaines de Pur Coaching" width="600" height="850" loading="lazy">
+        <div class="prog-info">
+          <span class="kind">Programme PDF · 45&nbsp;pages</span>
+          <h3>Reprendre le sport en 8&nbsp;semaines</h3>
+          <div class="price">19,99&nbsp;€ <small>une fois</small></div>
+          <p class="terms">Pour les adultes de 18 à 50&nbsp;ans, débutants, qui reprennent le sport</p>
+          <ul class="feat">
+            <li>3&nbsp;séances de 30 à 40&nbsp;minutes par semaine, à la maison</li>
+            <li>Juste une chaise, une bouteille d'eau et un tapis</li>
+            <li>Un plan jour par jour à cocher, sur 8&nbsp;semaines</li>
+            <li>10&nbsp;fiches exercices illustrées</li>
+            <li>Un badge à gagner chaque semaine</li>
+            <li>Bonus&nbsp;: bien boire, bien manger, bien dormir</li>
+            <li>Un questionnaire santé avant de commencer</li>
+            <li>Des signaux d'arrêt clairs pour ne pas te blesser</li>
+          </ul>
+          <div class="buy">
+            <p class="buy-t">Pour le commander</p>
+            <ol>
+              <li><span>Tu m'écris «&nbsp;PROGRAMME&nbsp;» sur WhatsApp ou Instagram.</span></li>
+              <li><span>Tu fais un virement de 19,99&nbsp;€.</span></li>
+              <li><span>Je t'envoie le PDF par <span class="nw">e-mail</span> dès que je vois le paiement.</span></li>
+            </ol>
+          </div>
+          <div class="cta">
+            <a class="btn" href="https://wa.me/32491633935?text=PROGRAMME.%20Bonjour%20Simon%2C%20je%20veux%20le%20programme%20%C2%AB%20Reprendre%20le%20sport%20en%208%20semaines%20%C2%BB%20%C3%A0%2019%2C99%20%E2%82%AC." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></svg>Écrire sur WhatsApp</a>
+            <a class="btn ghost" href="https://ig.me/m/simon_ruisseau" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>Écrire sur Instagram</a>
+          </div>
+          <p class="small prog-note">Ce programme ne remplace pas un avis médical. Si tu as un problème de santé, demande d'abord l'avis de ton médecin. Pas adapté si tu as moins de 18&nbsp;ans, si tu es enceinte ou si tu as accouché il y a moins d'un an.</p>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -658,6 +730,7 @@ footer.legal .wrap{display:flex;flex-direction:column;gap:8px}
       <details class="q"><summary>J'habite loin de Huy, ou à l'étranger&nbsp;: c'est possible&nbsp;?</summary><p>Oui. Avec <span class="nw">PUR ONLINE</span> ou <span class="nw">PUR ONLINE+</span>, tout se fait à distance&nbsp;: un appel vidéo de bilan, ton plan dans un carnet en ligne, ton bilan chaque semaine, WhatsApp et des visios. Pas besoin de montre&nbsp;: ton téléphone suffit. Pas de Tanita à distance&nbsp;: on suit des mesures simples que tu prends chez toi. Si tu passes un jour par Huy, tu peux ajouter une analyse Tanita (15&nbsp;€).</p></details>
       <details class="q"><summary>Sans me voir, comment tu sais si je fais bien&nbsp;?</summary><p>Au départ, on vérifie tes exercices ensemble en visio. Ensuite, tu m'envoies une courte vidéo de chaque nouvel exercice, et je te réponds avec une correction précise. Tu augmentes une charge seulement quand j'ai validé ta vidéo. Ton bilan de la semaine et ton carnet me disent le reste.</p></details>
       <details class="q"><summary><span><span class="nw">PUR ONLINE</span> ou <span class="nw">PUR ONLINE+</span>&nbsp;: laquelle choisir&nbsp;?</span></summary><p><span class="nw">PUR ONLINE</span> si tu es plutôt autonome&nbsp;: ton plan évolue toutes les 4&nbsp;semaines, je réponds à ton bilan sous 48&nbsp;h en semaine, et on fait une visio par mois. <span class="nw">PUR ONLINE+</span> si tu veux un suivi de près, ou si tu prépares un semi ou un marathon&nbsp;: plan ajusté chaque semaine, réponse sous 24&nbsp;h et 2&nbsp;visios par mois. Les deux durent 3&nbsp;mois au départ, puis tu continues mois par mois si tu veux.</p></details>
+      <details class="q"><summary>Le programme à 19,99&nbsp;€, comment je le reçois&nbsp;?</summary><p>Tu m'écris «&nbsp;PROGRAMME&nbsp;» sur WhatsApp ou sur Instagram, tu fais un virement de 19,99&nbsp;€, et je t'envoie le PDF par <span class="nw">e-mail</span> dès que je vois le paiement. Pas de paiement en ligne, pas de compte à créer. Commence par le questionnaire santé de la première page.</p></details>
       <details class="q"><summary>Comment je paie&nbsp;?</summary><p>Par virement bancaire, ou en liquide pour les séances en présentiel. À distance, par virement avant chaque mois de suivi, seulement après ton bilan santé.</p></details>
       <details class="q"><summary>Quels sont les horaires&nbsp;?</summary><p>Ils varient selon mes disponibilités. <span class="nw">Écris-moi</span> et on trouve un créneau ensemble.</p></details>
     </div>
